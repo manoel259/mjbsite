@@ -1,0 +1,227 @@
+
+/* =====================================================================
+   CADASTRO DE PRODUTOS – edite só esta parte.
+   Menu, submenu, carrossel, destaque, catálogo e rodapé se montam sozinhos.
+   ===================================================================== */
+const IMG = 'https://jacbarcelosinteriores.com.br/wp-content/uploads/2026/12/';
+// Quando migrar para o mjb.com.br, suba as imagens lá e troque o endereço acima.
+
+const PRODUTOS = [
+  {
+    id: 'universo-das-sobrancelhas',
+    nome: 'Universo das Sobrancelhas',
+    categoria: 'Beleza & Estética',
+    resumo: 'Torne-se Designer de Sobrancelhas e tenha agenda cheia, mesmo começando do zero.',
+    miniatura: IMG + '3-1.webp',
+    pagina: 'https://jacbarcelosinteriores.com.br/universo-das-sobrancelhas/',
+    // depois de migrar: 'https://mjb.com.br/universo-das-sobrancelhas/'
+    checkout: 'https://pay.kiwify.com.br/5TXNgUZ?afid=eFCwF96p',
+    precoDe: 'R$ 297,00', preco: 'R$ 78,90', parcelas: 'ou 12x de R$ 8,16',
+    itens: [
+      '+70 aulas do básico ao avançado',
+      'Técnica Epi’s, Mapeamento, Henna e Epilação',
+      'Design completo em até 1 hora',
+      'Bônus: Cílios, Manicure e Pedicure e Ficha de Anamnese',
+      '10 certificados, app e comunidade privada'
+    ],
+    // Cada item vira um slide no carrossel do início
+    slides: [
+      { foto: '3-1.webp', tag: 'Design Avançado',
+        titulo: 'Torne-se <span class="serif laranja">Designer</span> de Sobrancelhas',
+        texto: 'Do zero à agenda cheia: aprenda o passo a passo que as clientes procuram.' },
+      { foto: '1-2.webp', tag: 'Técnica Epi’s',
+        titulo: 'Design perfeito em <span class="serif laranja">até 1 hora</span>',
+        texto: 'Atenda mais clientes por dia com uma técnica rápida, precisa e atual.' },
+      { foto: '5-1.webp', tag: 'Mapeamento Facial',
+        titulo: 'Cada rosto, a <span class="serif laranja">sobrancelha certa</span>',
+        texto: 'Mapeamento facial para um resultado natural, harmônico e personalizado.' },
+      { foto: '7-1.webp', tag: 'Henna Ombré',
+        titulo: 'Henna que <span class="serif laranja">valoriza</span> seu trabalho',
+        texto: 'Henna, Ombré e Tintura: serviços que aumentam o valor de cada atendimento.' }
+    ],
+    destaque: true, ativo: true
+  },
+
+  /* ---- MODELOS para os próximos produtos (ativo:false = "Em breve").
+         Preencha e mude para ativo:true quando estiver no ar. ---- */
+  { id:'produto-2', nome:'Seu próximo curso', categoria:'Beleza & Estética',
+    resumo:'Uma frase curta sobre a transformação que ele entrega.', ativo:false },
+  { id:'produto-3', nome:'Produto de outra categoria', categoria:'Negócios',
+    resumo:'Uma frase curta sobre o benefício principal.', ativo:false }
+];
+
+/* Galeria "Técnicas que você vai dominar" (fotos da sua página de vendas) */
+const TECNICAS = [
+  ['3-1.webp','Design Avançado','Sobrancelhas'],
+  ['1-2.webp','Técnica Epi’s','Sobrancelhas'],
+  ['5-1.webp','Mapeamento Facial','Sobrancelhas'],
+  ['4-1.webp','Aplicação da Henna','Sobrancelhas'],
+  ['7-1.webp','Henna Ombré','Sobrancelhas'],
+  ['2-2.webp','Marcação com a Linha','Sobrancelhas'],
+  ['6-3.webp','Lash Lifting','Bônus · Cílios'],
+  ['1-1.webp','Epilação Egípcia','Sobrancelhas']
+];
+
+const DEPOIMENTOS = ['4.jpg','5.jpg','1.jpg','2.jpg','3.jpg'].map(n => IMG + n);
+const TEMPO_SLIDE = 6000;
+const LOGO = document.querySelector('.logo img').src;
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const ativos = PRODUTOS.filter(p => p.ativo);
+const categorias = [...new Set(PRODUTOS.map(p => p.categoria))];
+const principal = PRODUTOS.find(p => p.destaque && p.ativo) || ativos[0];
+const foto = f => f.startsWith('http') ? f : IMG + f;
+
+/* ---------- Mega menu (desktop) ---------- */
+$('#megaGrid').innerHTML = categorias.map(cat => `
+  <div><h4>${cat}</h4>
+    ${PRODUTOS.filter(p => p.categoria === cat).map(p => `
+      <a class="mega-prod ${p.ativo ? '' : 'em-breve'}" href="${p.pagina || '#'}">
+        ${p.miniatura ? `<img src="${p.miniatura}" alt="">` : `<div class="ph"></div>`}
+        <div><strong>${p.nome}</strong><span>${p.ativo ? (p.preco || 'Saiba mais') : 'Em breve'}</span></div>
+      </a>`).join('')}
+  </div>`).join('');
+
+/* ---------- Gaveta (mobile) ---------- */
+$('#gavetaConteudo').innerHTML = categorias.map((cat, i) => `
+  <div class="acordeao ${i === 0 ? 'aberto' : ''}">
+    <button>${cat}</button>
+    <div class="acordeao-corpo"><div>
+      ${PRODUTOS.filter(p => p.categoria === cat).map(p =>
+        `<a href="${p.pagina || '#'}" class="${p.ativo ? '' : 'em-breve'}">
+          ${p.miniatura ? `<img src="${p.miniatura}" alt="">` : ''}${p.nome}${p.ativo ? '' : ' · em breve'}</a>`).join('')}
+    </div></div>
+  </div>`).join('');
+document.querySelectorAll('#gavetaConteudo .acordeao>button').forEach(b =>
+  b.addEventListener('click', () => b.parentElement.classList.toggle('aberto')));
+
+const header = $('#header'), mega = $('#mega'), veu = $('#veu'), gaveta = $('#gaveta');
+function fecharTudo(){
+  mega.classList.remove('aberto'); gaveta.classList.remove('aberta'); veu.classList.remove('ativo');
+  $('#btnProdutos').setAttribute('aria-expanded','false'); $('#btnMenu').setAttribute('aria-expanded','false');
+  atualizarHeader();
+}
+$('#btnProdutos').addEventListener('click', () => {
+  const abrir = !mega.classList.contains('aberto'); fecharTudo();
+  if (abrir){ mega.classList.add('aberto'); veu.classList.add('ativo'); header.classList.add('solido'); $('#btnProdutos').setAttribute('aria-expanded','true'); }
+});
+$('#btnMenu').addEventListener('click', () => { gaveta.classList.add('aberta'); veu.classList.add('ativo'); $('#btnMenu').setAttribute('aria-expanded','true'); });
+$('#fecharGaveta').addEventListener('click', fecharTudo);
+document.querySelectorAll('[data-fecha]').forEach(a => a.addEventListener('click', fecharTudo));
+veu.addEventListener('click', fecharTudo);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharTudo(); });
+function atualizarHeader(){
+  if (mega.classList.contains('aberto')) return;
+  header.classList.toggle('solido', window.scrollY > 40);
+}
+window.addEventListener('scroll', atualizarHeader, {passive:true});
+['#navComprar','#gavetaComprar','#ctaBotao','#destaqueComprar'].forEach(s => $(s).href = principal.checkout);
+
+/* ---------- Carrossel: slides de todos os produtos ativos ---------- */
+const listaSlides = ativos.flatMap(p => (p.slides && p.slides.length ? p.slides :
+  [{ foto: p.miniatura, tag: p.nome, titulo: p.nome, texto: p.resumo }]).map(s => ({...s, p})));
+const slidesEl = $('#slides'), pontosEl = $('#pontos'), hero = $('#hero');
+hero.style.setProperty('--tempo', TEMPO_SLIDE + 'ms');
+slidesEl.innerHTML = listaSlides.map((s, i) => `
+  <article class="slide ${i === 0 ? 'ativo' : ''}" aria-label="${i+1} de ${listaSlides.length}">
+    <div class="slide-fundo" style="background-image:url('${foto(s.foto)}')"></div>
+    <div class="slide-grade">
+      <div class="slide-texto">
+        <div class="etiqueta">${s.p.nome}</div>
+        ${i === 0 ? `<h1>${s.titulo}</h1>` : `<h2>${s.titulo}</h2>`}
+        <p>${s.texto}</p>
+        <div class="avaliacao"><span class="estrelas">★★★★★</span><b>4,97</b> · 3.312 avaliações</div>
+        <div class="slide-acoes">
+          <a class="btn btn-laranja" href="${s.p.checkout}" target="_blank" rel="noopener">Comprar agora</a>
+          <a class="btn btn-vidro" href="${s.p.pagina}">Saiba mais</a>
+        </div>
+      </div>
+      <div class="slide-foto">
+        <img src="${foto(s.foto)}" alt="${s.tag}" ${i === 0 ? '' : 'loading="lazy"'}>
+        <div class="foto-tag"><i></i>${s.tag}</div>
+      </div>
+    </div>
+  </article>`).join('');
+pontosEl.innerHTML = listaSlides.map((_, i) => `<button class="ponto ${i === 0 ? 'ativo' : ''}" aria-label="Ir para o slide ${i+1}"><i></i></button>`).join('');
+
+const slides = [...slidesEl.children], pontos = [...pontosEl.children];
+let atual = 0, timer;
+function irPara(n){
+  slides[atual].classList.remove('ativo'); pontos[atual].classList.remove('ativo');
+  atual = (n + slides.length) % slides.length;
+  slides[atual].classList.add('ativo'); void pontos[atual].offsetWidth; pontos[atual].classList.add('ativo');
+  reiniciar();
+}
+function reiniciar(){ clearInterval(timer); if (slides.length > 1) timer = setInterval(() => irPara(atual + 1), TEMPO_SLIDE); }
+pontos.forEach((p, i) => p.addEventListener('click', () => irPara(i)));
+$('#anterior').addEventListener('click', () => irPara(atual - 1));
+$('#proximo').addEventListener('click', () => irPara(atual + 1));
+hero.addEventListener('mouseenter', () => { clearInterval(timer); hero.classList.add('pausado'); });
+hero.addEventListener('mouseleave', () => { hero.classList.remove('pausado'); reiniciar(); });
+let x0 = null;
+hero.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+hero.addEventListener('touchend', e => {
+  if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) irPara(atual + (dx < 0 ? 1 : -1)); x0 = null;
+});
+if (slides.length < 2){ pontosEl.style.display = 'none'; $('#anterior').style.display = $('#proximo').style.display = 'none'; }
+reiniciar();
+
+/* ---------- Galeria de técnicas ---------- */
+$('#galeriaTecnicas').innerHTML = TECNICAS.map(([f, nome, cat]) => `
+  <div class="tecnica revelar"><img src="${foto(f)}" alt="${nome}" loading="lazy"><span><small>${cat}</small>${nome}</span></div>`).join('');
+
+/* ---------- Produto em destaque ---------- */
+$('#destaqueImg').src = foto('1-2.webp'); $('#destaqueImg').alt = principal.nome;
+$('#destaqueMini').src = foto('4-1.webp');
+$('#destaqueCat').textContent = principal.categoria;
+$('#destaqueTitulo').textContent = principal.nome;
+$('#destaqueDesc').textContent = principal.resumo;
+$('#destaqueLista').innerHTML = (principal.itens || []).map(t => `<li>${t}</li>`).join('');
+$('#destaqueDe').textContent = principal.precoDe || '';
+$('#destaquePor').textContent = principal.preco || '';
+$('#destaqueParc').textContent = principal.parcelas || '';
+$('#destaqueSaiba').href = principal.pagina;
+$('#ctaFinal').style.backgroundImage = `url('${foto('5-1.webp')}')`;
+
+/* ---------- Catálogo ---------- */
+$('#filtros').innerHTML = ['Todos', ...categorias].map((c, i) =>
+  `<button class="filtro ${i === 0 ? 'ativo' : ''}" data-cat="${c}">${c}</button>`).join('');
+function montarGrade(cat){
+  const lista = cat === 'Todos' ? PRODUTOS : PRODUTOS.filter(p => p.categoria === cat);
+  $('#grade').innerHTML = lista.map(p => p.ativo ? `
+    <a class="card" href="${p.pagina}">
+      <div class="card-img"><img src="${p.miniatura}" alt="${p.nome}" loading="lazy"></div>
+      <div class="card-corpo">
+        <span class="card-cat">${p.categoria}</span><h3>${p.nome}</h3><p>${p.resumo}</p>
+        <div class="card-rodape"><b>${p.preco}</b><span>Ver curso →</span></div>
+      </div>
+    </a>` : `
+    <div class="card breve">
+      <div class="card-img"><img src="${LOGO}" alt=""></div>
+      <div class="card-corpo">
+        <span class="card-cat">${p.categoria}</span><h3>${p.nome}</h3><p>${p.resumo}</p>
+        <div class="card-rodape"><b style="font-size:14px;color:var(--cinza)">Em breve</b></div>
+      </div>
+    </div>`).join('');
+}
+document.querySelectorAll('.filtro').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filtro').forEach(x => x.classList.remove('ativo'));
+  b.classList.add('ativo'); montarGrade(b.dataset.cat);
+}));
+montarGrade('Todos');
+
+/* ---------- Depoimentos ---------- */
+$('#depoimentos').innerHTML = [...DEPOIMENTOS, ...DEPOIMENTOS]
+  .map(src => `<img src="${src}" alt="Depoimento de aluna" loading="lazy">`).join('');
+
+/* ---------- Rodapé ---------- */
+$('#rodapeProdutos').insertAdjacentHTML('beforeend', ativos.map(p => `<a href="${p.pagina}">${p.nome}</a>`).join(''));
+$('#ano').textContent = new Date().getFullYear();
+
+/* ---------- Animação ao rolar ---------- */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('visivel'); obs.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
