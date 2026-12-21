@@ -42,12 +42,34 @@ const PRODUTOS = [
     destaque: true, ativo: true
   },
 
-  /* ---- MODELOS para os próximos produtos (ativo:false = "Em breve").
+  {
+    id: 'paleta-perfeita',
+    nome: 'Paleta Perfeita',
+    categoria: 'Casa & Decoração',
+    resumo: 'Pare de errar nas cores e tenha uma casa harmoniosa de verdade, sem precisar de um projeto completo.',
+    miniatura: 'img/paleta-perfeita.svg',
+    pagina: 'https://jacbarcelosinteriores.com.br/paleta-perfeita/',
+    checkout: 'https://pay.kiwify.com.br/tOJSdUs',
+    precoDe: 'R$ 297,00', preco: 'R$ 47,00', parcelas: '',
+    itens: [
+      'Como as cores agem no ambiente',
+      'Passo a passo para montar a sua paleta',
+      'Cores que conversam entre os ambientes',
+      'Luz, piso e móveis que você já tem',
+      'Os erros mais comuns (e como evitá-los) + bônus'
+    ],
+    slides: [
+      { foto: 'img/paleta-perfeita.svg', tag: 'Curso online · Paleta Perfeita',
+        titulo: 'Pare de errar nas cores e tenha uma casa <span class="serif laranja">harmoniosa</span>',
+        texto: 'O passo a passo para escolher as cores ideais para cada ambiente da sua casa, por apenas R$ 47.' }
+    ],
+    ativo: true
+  },
+
+  /* ---- MODELO para os próximos produtos (ativo:false = "Em breve").
          Preencha e mude para ativo:true quando estiver no ar. ---- */
   { id:'produto-2', nome:'Seu próximo curso', categoria:'Beleza & Estética',
-    resumo:'Uma frase curta sobre a transformação que ele entrega.', ativo:false },
-  { id:'produto-3', nome:'Produto de outra categoria', categoria:'Negócios',
-    resumo:'Uma frase curta sobre o benefício principal.', ativo:false }
+    resumo:'Uma frase curta sobre a transformação que ele entrega.', ativo:false }
 ];
 
 /* Galeria "Técnicas que você vai dominar" (fotos da sua página de vendas) */
@@ -71,7 +93,9 @@ const $ = s => document.querySelector(s);
 const ativos = PRODUTOS.filter(p => p.ativo);
 const categorias = [...new Set(PRODUTOS.map(p => p.categoria))];
 const principal = PRODUTOS.find(p => p.destaque && p.ativo) || ativos[0];
-const foto = f => f.startsWith('http') ? f : IMG + f;
+// Endereço completo ou arquivo do próprio site (pasta img/) é usado como está;
+// só o nome do arquivo busca na pasta de uploads (IMG).
+const foto = f => /^(https?:|img\/)/.test(f) ? f : IMG + f;
 
 /* ---------- Mega menu (desktop) ---------- */
 $('#megaGrid').innerHTML = categorias.map(cat => `

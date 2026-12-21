@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe6da"/>
+      <stop offset="1" stop-color="#d9c7b1"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#3b2a1a" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#fundo)"/>
+  <!-- parede e rodapé -->
+  <rect y="660" width="1200" height="240" fill="#c9b195"/>
+  <rect y="650" width="1200" height="14" fill="#f4ede4"/>
+  <!-- círculo de luz -->
+  <circle cx="930" cy="190" r="230" fill="#fff7ec" opacity=".55"/>
+
+  <!-- leque de amostras de cor -->
+  <g transform="translate(600 720)" filter="url(#sombra)">
+    <g transform="rotate(-48)"><rect x="-55" y="-560" width="110" height="540" rx="14" fill="#fff"/><rect x="-45" y="-550" width="90" height="150" rx="8" fill="#7d8b74"/><rect x="-45" y="-392" width="90" height="110" rx="8" fill="#a3ae98"/><rect x="-45" y="-274" width="90" height="110" rx="8" fill="#cdd3c3"/></g>
+    <g transform="rotate(-29)"><rect x="-55" y="-560" width="110" height="540" rx="14" fill="#fff"/><rect x="-45" y="-550" width="90" height="150" rx="8" fill="#b5694a"/><rect x="-45" y="-392" width="90" height="110" rx="8" fill="#d39a7c"/><rect x="-45" y="-274" width="90" height="110" rx="8" fill="#ebcbb6"/></g>
+    <g transform="rotate(-10)"><rect x="-55" y="-560" width="110" height="540" rx="14" fill="#fff"/><rect x="-45" y="-550" width="90" height="150" rx="8" fill="#ff7a1a"/><rect x="-45" y="-392" width="90" height="110" rx="8" fill="#ffa866"/><rect x="-45" y="-274" width="90" height="110" rx="8" fill="#ffd8b8"/></g>
+    <g transform="rotate(10)"><rect x="-55" y="-560" width="110" height="540" rx="14" fill="#fff"/><rect x="-45" y="-550" width="90" height="150" rx="8" fill="#c9a66b"/><rect x="-45" y="-392" width="90" height="110" rx="8" fill="#ddc398"/><rect x="-45" y="-274" width="90" height="110" rx="8" fill="#efe0c6"/></g>
+    <g transform="rotate(29)"><rect x="-55" y="-560" width="110" height="540" rx="14" fill="#fff"/><rect x="-45" y="-550" width="90" height="150" rx="8" fill="#5f7d8c"/><rect x="-45" y="-392" width="90" height="110" rx="8" fill="#93abb6"/><rect x="-45" y="-274" width="90" height="110" rx="8" fill="#cbd8de"/></g>
+    <g transform="rotate(48)"><rect x="-55" y="-560" width="110" height="540" rx="14" fill="#fff"/><rect x="-45" y="-550" width="90" height="150" rx="8" fill="#8a6f8f"/><rect x="-45" y="-392" width="90" height="110" rx="8" fill="#b7a2ba"/><rect x="-45" y="-274" width="90" height="110" rx="8" fill="#e1d6e2"/></g>
+    <circle r="34" fill="#1c1c1e"/><circle r="12" fill="#efe6da"/>
+  </g>
+</svg>
