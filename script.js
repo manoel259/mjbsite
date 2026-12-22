@@ -12,7 +12,7 @@ const PRODUTOS = [
     nome: 'Universo das Sobrancelhas',
     categoria: 'Beleza & Estética',
     resumo: 'Torne-se Designer de Sobrancelhas e tenha agenda cheia, mesmo começando do zero.',
-    miniatura: IMG + '3-1.webp',
+    miniatura: IMG + 'Design-sem-nome.webp',
     pagina: 'https://jacbarcelosinteriores.com.br/universo-das-sobrancelhas/',
     // depois de migrar: 'https://mjb.com.br/universo-das-sobrancelhas/'
     checkout: 'https://pay.kiwify.com.br/5TXNgUZ?afid=eFCwF96p',
@@ -24,20 +24,19 @@ const PRODUTOS = [
       'Bônus: Cílios, Manicure e Pedicure e Ficha de Anamnese',
       '10 certificados, app e comunidade privada'
     ],
-    // Cada item vira um slide no carrossel do início
+    // Cada item vira um slide no carrossel do início.
+    // Use fotos grandes (pelo menos 1200px): o quadro do slide tem até 620px de altura.
+    // "posicao" escolhe que parte da foto aparece (ex.: '80% center' = mais à direita).
     slides: [
-      { foto: '3-1.webp', tag: 'Design Avançado',
+      { foto: 'Design-sem-nome.webp', posicao: '80% center', tag: 'Design Avançado',
         titulo: 'Torne-se <span class="serif laranja">Designer</span> de Sobrancelhas',
         texto: 'Do zero à agenda cheia: aprenda o passo a passo que as clientes procuram.' },
-      { foto: '1-2.webp', tag: 'Técnica Epi’s',
+      { foto: 'IMG_5261-1.webp', posicao: '92% center', tag: 'Técnica Epi’s',
         titulo: 'Design perfeito em <span class="serif laranja">até 1 hora</span>',
         texto: 'Atenda mais clientes por dia com uma técnica rápida, precisa e atual.' },
-      { foto: '5-1.webp', tag: 'Mapeamento Facial',
-        titulo: 'Cada rosto, a <span class="serif laranja">sobrancelha certa</span>',
-        texto: 'Mapeamento facial para um resultado natural, harmônico e personalizado.' },
-      { foto: '7-1.webp', tag: 'Henna Ombré',
-        titulo: 'Henna que <span class="serif laranja">valoriza</span> seu trabalho',
-        texto: 'Henna, Ombré e Tintura: serviços que aumentam o valor de cada atendimento.' }
+      { foto: 'Design-sem-nome-1.webp', tag: 'App e comunidade',
+        titulo: 'Estude pelo <span class="serif laranja">app</span>, no seu ritmo',
+        texto: '+70 aulas, 10 certificados e uma comunidade privada de alunas no seu celular.' }
     ],
     destaque: true, ativo: true
   },
@@ -162,7 +161,7 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
         </div>
       </div>
       <div class="slide-foto">
-        <img src="${foto(s.foto)}" alt="${s.tag}" ${i === 0 ? '' : 'loading="lazy"'}>
+        <img src="${foto(s.foto)}" alt="${s.tag}" ${s.posicao ? `style="object-position:${s.posicao}"` : ''} ${i === 0 ? '' : 'loading="lazy"'}>
         <div class="foto-tag"><i></i>${s.tag}</div>
       </div>
     </div>
@@ -197,8 +196,9 @@ $('#galeriaTecnicas').innerHTML = TECNICAS.map(([f, nome, cat]) => `
   <div class="tecnica revelar"><img src="${foto(f)}" alt="${nome}" loading="lazy"><span><small>${cat}</small>${nome}</span></div>`).join('');
 
 /* ---------- Produto em destaque ---------- */
-$('#destaqueImg').src = foto('1-2.webp'); $('#destaqueImg').alt = principal.nome;
-$('#destaqueMini').src = foto('4-1.webp');
+$('#destaqueImg').src = foto('IMG_5261-1.webp'); $('#destaqueImg').alt = principal.nome;
+$('#destaqueImg').style.objectPosition = '83% center';
+$('#destaqueMini').src = foto('Design-sem-nome-1.webp');
 $('#destaqueCat').textContent = principal.categoria;
 $('#destaqueTitulo').textContent = principal.nome;
 $('#destaqueDesc').textContent = principal.resumo;
@@ -207,7 +207,7 @@ $('#destaqueDe').textContent = principal.precoDe || '';
 $('#destaquePor').textContent = principal.preco || '';
 $('#destaqueParc').textContent = principal.parcelas || '';
 $('#destaqueSaiba').href = principal.pagina;
-$('#ctaFinal').style.backgroundImage = `url('${foto('5-1.webp')}')`;
+$('#ctaFinal').style.backgroundImage = `url('${foto('Design-sem-nome.webp')}')`;
 
 /* ---------- Catálogo ---------- */
 $('#filtros').innerHTML = ['Todos', ...categorias].map((c, i) =>
