@@ -15,6 +15,7 @@ const PRODUTOS = [
     miniatura: IMG + 'Design-sem-nome.webp',
     pagina: 'https://jacbarcelosinteriores.com.br/universo-das-sobrancelhas/',
     // depois de migrar: 'https://mjb.com.br/universo-das-sobrancelhas/'
+    saibaMais: 'universo-das-sobrancelhas/', // botão "Saiba mais" do carrossel: página no próprio site
     checkout: 'https://pay.kiwify.com.br/5TXNgUZ?afid=eFCwF96p',
     precoDe: 'R$ 297,00', preco: 'R$ 78,90', parcelas: 'ou 12x de R$ 8,16',
     itens: [
@@ -157,7 +158,7 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
         <div class="avaliacao"><span class="estrelas">★★★★★</span><b>4,97</b> · 3.312 avaliações</div>
         <div class="slide-acoes">
           <a class="btn btn-laranja" href="${s.p.checkout}" target="_blank" rel="noopener">Comprar agora</a>
-          <a class="btn btn-vidro" href="${s.p.pagina}">Saiba mais</a>
+          <a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>
         </div>
       </div>
       <div class="slide-foto">
