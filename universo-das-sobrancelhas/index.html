@@ -916,17 +916,21 @@
     });
   });
 
-  // 7) Vídeo do topo: o clique na capa carrega o player (Panda) e já libera o som.
-  //    A capa só sai quando o vídeo começa a andar, para não mostrar tela preta nem o aviso grande de som.
+  // 7) Vídeo do topo: o player (Panda) carrega atrás da capa, mudo e pausado, depois que a página abre.
+  //    Um único clique na capa inicia o vídeo com som; a capa só sai quando ele começa a andar.
   var cover = page.querySelector('.us-cover');
-  if (cover) cover.addEventListener('click', function () {
+  if (cover) (function () {
     var src = cover.getAttribute('data-panda');
     var origin = new URL(src).origin;
-    var f = document.createElement('iframe');
-    f.allow = 'accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture';
-    f.allowFullscreen = true;
-    f.title = 'Vídeo de apresentação do curso';
-    f.src = src;
+    var f = null, ready = false, clicked = false, started = false, paused = false;
+    var send = function (type, parameter) { f.contentWindow.postMessage({ type: type, parameter: parameter }, origin); };
+    var start = function () {
+      started = true;
+      send('currentTime', 0);
+      send('volume', 1);
+      send('muted_indicator_play');
+      send('play');
+    };
     var reveal = function () {
       if (!cover.parentNode) return;
       window.removeEventListener('message', onMessage);
@@ -934,18 +938,38 @@
       f.focus({ preventScroll: true });
     };
     var onMessage = function (e) {
-      if (e.source !== f.contentWindow || !e.data) return;
+      if (!f || e.source !== f.contentWindow || !e.data) return;
       if (e.data.message === 'panda_ready') {
-        f.contentWindow.postMessage({ type: 'volume', parameter: 1 }, origin);
-        f.contentWindow.postMessage({ type: 'muted_indicator_play' }, origin);
-      } else if (e.data.message === 'panda_timeupdate' && e.data.currentTime > 0) reveal();
+        ready = true;
+        if (clicked) start();
+      } else if (e.data.message === 'panda_timeupdate' && e.data.currentTime > 0) {
+        if (started) reveal();
+        else if (!paused) { paused = true; send('pause'); }
+      }
     };
-    window.addEventListener('message', onMessage);
-    f.addEventListener('load', function () { setTimeout(reveal, 12000); }); // reserva, se o vídeo não começar sozinho
-    cover.classList.add('is-loading');
-    cover.querySelector('.us-cover__hint').lastChild.textContent = 'Carregando…';
-    cover.parentNode.insertBefore(f, cover);
-  }, { once: true });
+    var load = function () {
+      if (f) return;
+      f = document.createElement('iframe');
+      // Sem a memória de visitas anteriores, o player não abre a tela "Você já começou a assistir"
+      f.setAttribute('credentialless', '');
+      f.allow = 'accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture';
+      f.allowFullscreen = true;
+      f.title = 'Vídeo de apresentação do curso';
+      f.src = src;
+      window.addEventListener('message', onMessage);
+      cover.parentNode.insertBefore(f, cover);
+    };
+    cover.addEventListener('click', function () {
+      clicked = true;
+      cover.classList.add('is-loading');
+      cover.querySelector('.us-cover__hint').lastChild.textContent = 'Carregando…';
+      load();
+      if (ready) start();
+      setTimeout(reveal, 12000); // reserva, se o vídeo não começar sozinho
+    }, { once: true });
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load);
+  })();
 })();
 
 </script>				
