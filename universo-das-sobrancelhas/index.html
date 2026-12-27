@@ -917,7 +917,8 @@
     });
   });
 
-  // 7) Vídeo do topo: a capa fica até o player (Panda) avisar que está pronto; o clique já libera o som
+  // 7) Vídeo do topo: o clique na capa carrega o player (Panda) e já libera o som.
+  //    A capa só sai quando o vídeo começa a andar, para não mostrar tela preta nem o aviso grande de som.
   var cover = page.querySelector('.us-cover');
   if (cover) cover.addEventListener('click', function () {
     var src = cover.getAttribute('data-panda');
@@ -927,20 +928,23 @@
     f.allowFullscreen = true;
     f.title = 'Vídeo de apresentação do curso';
     f.src = src;
-    var done = false;
-    var start = function () {
-      if (done) return;
-      done = true;
-      f.contentWindow.postMessage({ type: 'volume', parameter: 1 }, origin);
-      f.contentWindow.postMessage({ type: 'play' }, origin);
+    var reveal = function () {
+      if (!cover.parentNode) return;
+      window.removeEventListener('message', onMessage);
       cover.remove();
-      f.focus();
+      f.focus({ preventScroll: true });
     };
-    window.addEventListener('message', function (e) {
-      if (e.source === f.contentWindow && e.data && e.data.message === 'panda_ready') start();
-    });
-    f.addEventListener('load', function () { setTimeout(start, 4000); }); // reserva, se o aviso não vier
+    var onMessage = function (e) {
+      if (e.source !== f.contentWindow || !e.data) return;
+      if (e.data.message === 'panda_ready') {
+        f.contentWindow.postMessage({ type: 'volume', parameter: 1 }, origin);
+        f.contentWindow.postMessage({ type: 'muted_indicator_play' }, origin);
+      } else if (e.data.message === 'panda_timeupdate' && e.data.currentTime > 0) reveal();
+    };
+    window.addEventListener('message', onMessage);
+    f.addEventListener('load', function () { setTimeout(reveal, 12000); }); // reserva, se o vídeo não começar sozinho
     cover.classList.add('is-loading');
+    cover.querySelector('.us-cover__hint').lastChild.textContent = 'Carregando…';
     cover.parentNode.insertBefore(f, cover);
   }, { once: true });
 })();
