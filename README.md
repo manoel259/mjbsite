@@ -1,6 +1,6 @@
-# MJB | Cursos e Produtos
+# Super Versátil | Cursos e Produtos
 
-Site estático da MJB. Para visualizar, abra `index.html` em um navegador.
+Site estático da Super Versátil. Para visualizar, abra `index.html` em um navegador.
 
 ## Arquivos
 

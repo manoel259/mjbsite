@@ -30,13 +30,13 @@ const PRODUTOS = [
     // "posicao" escolhe que parte da foto aparece (ex.: '80% center' = mais à direita).
     slides: [
       { foto: 'Design-sem-nome.webp', posicao: '80% center', tag: 'Design Avançado',
-        titulo: 'Torne-se <span class="serif laranja">Designer</span> de Sobrancelhas',
+        titulo: 'Torne-se <span class="serif amarelo">Designer</span> de Sobrancelhas',
         texto: 'Do zero à agenda cheia: aprenda o passo a passo que as clientes procuram.' },
       { foto: 'IMG_5261-1.webp', posicao: '92% center', tag: 'Técnica Epi’s',
-        titulo: 'Design perfeito em <span class="serif laranja">até 1 hora</span>',
+        titulo: 'Design perfeito em <span class="serif amarelo">até 1 hora</span>',
         texto: 'Atenda mais clientes por dia com uma técnica rápida, precisa e atual.' },
       { foto: 'Design-sem-nome-1.webp', tag: 'App e comunidade',
-        titulo: 'Estude pelo <span class="serif laranja">app</span>, no seu ritmo',
+        titulo: 'Estude pelo <span class="serif amarelo">app</span>, no seu ritmo',
         texto: '+70 aulas, 10 certificados e uma comunidade privada de alunas no seu celular.' }
     ],
     destaque: true, ativo: true
@@ -60,7 +60,7 @@ const PRODUTOS = [
     ],
     slides: [
       { foto: 'img/paleta-perfeita.svg', tag: 'Curso online · Paleta Perfeita',
-        titulo: 'Pare de errar nas cores e tenha uma casa <span class="serif laranja">harmoniosa</span>',
+        titulo: 'Pare de errar nas cores e tenha uma casa <span class="serif amarelo">harmoniosa</span>',
         texto: 'O passo a passo para escolher as cores ideais para cada ambiente da sua casa, por apenas R$ 47.' }
     ],
     ativo: true
@@ -157,7 +157,7 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
         <p>${s.texto}</p>
         <div class="avaliacao"><span class="estrelas">★★★★★</span><b>4,97</b> · 3.312 avaliações</div>
         <div class="slide-acoes">
-          <a class="btn btn-laranja" href="${s.p.checkout}" target="_blank" rel="noopener">Comprar agora</a>
+          <a class="btn btn-amarelo" href="${s.p.checkout}" target="_blank" rel="noopener">Comprar agora</a>
           <a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>
         </div>
       </div>
