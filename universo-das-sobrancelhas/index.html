@@ -150,6 +150,23 @@
   margin-bottom: 26px;
 }
 .us-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Capa do vídeo do topo: fica por cima até o player estar pronto */
+.us-page .us-cover {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  padding: 0; border: 0; border-radius: inherit; background: #10123a; cursor: pointer; overflow: hidden;
+}
+.us-cover img { width: 100%; height: 100%; object-fit: cover; }
+.us-cover__hint {
+  position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px 8px 10px; border-radius: 999px; background: var(--rosa); color: #fff;
+  font: 700 13px/1 "Montserrat", sans-serif; box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+.us-cover__hint svg { width: 16px; height: 16px; }
+.us-page .us-cover:focus-visible { outline: 3px solid var(--rosa); outline-offset: -3px; }
+.us-cover.is-loading .us-cover__hint { opacity: .75; }
+.us-page .us-hero__price { margin: 18px 0 0; font-size: 17px; line-height: 1.4; color: #24102f; }
+.us-hero__price strong { font: 800 21px/1.2 "Montserrat", sans-serif; color: var(--rosa-escuro); white-space: nowrap; }
+.us-hero__price small { display: block; margin-top: 4px; font-size: 14px; color: #3d2f45; }
 .us-hero__trust { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; font-size: 14px; color: #3d2f45; }
 .us-hero__trust span { display: inline-flex; align-items: center; gap: 6px; }
 .us-hero__trust svg { width: 18px; height: 18px; color: var(--rosa); }
@@ -168,6 +185,17 @@
 .us-card__icon img { width: 34px; height: 34px; filter: brightness(0) invert(1); }
 .us-card h3 { font-size: 19px; color: var(--rosa-escuro); text-transform: uppercase; }
 .us-card p { color: var(--texto-suave); margin: 0; font-size: 16px; }
+
+/* ---------- Preço logo após os benefícios ---------- */
+.us-early { padding: 0 0 80px; }
+.us-early__box {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  background: var(--fundo-claro); border: 2px solid var(--rosa); border-radius: 22px; padding: 28px 34px;
+}
+.us-early h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; margin-bottom: .3em; }
+.us-early h2 em { font-style: normal; color: var(--rosa); white-space: nowrap; }
+.us-early p { margin: 0; color: var(--texto-suave); }
+.us-early .us-btn { flex: none; }
 
 /* ---------- Por que a profissão ---------- */
 .us-reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
@@ -360,6 +388,18 @@
 .us-sticky__price small { display: block; font: 500 12px/1.2 "DM Sans", sans-serif; color: rgba(255, 255, 255, .7); }
 .us-sticky .us-btn { flex: 1; min-height: 50px; padding: 12px 16px; font-size: 14px; animation: none; }
 
+/* ---------- Botão flutuante do WhatsApp ---------- */
+.us-page .us-wa {
+  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 998;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px 0 16px;
+  border-radius: 999px; background: #0b7a43; color: #fff; text-decoration: none;
+  font: 700 15px/1 "Montserrat", sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  transition: transform .3s ease, background .15s ease;
+}
+.us-page .us-wa:hover { background: #096538; }
+.us-page .us-wa:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+.us-wa svg { width: 30px; height: 30px; flex: none; }
+
 /* ---------- Animação de entrada ---------- */
 .us-js .us-reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
 .us-js .us-reveal.is-in { opacity: 1; transform: none; }
@@ -417,6 +457,17 @@
   .us-guarantee img { max-width: 160px; margin: 0 auto; }
   .us-faq summary { font-size: 16px; }
   .us-sticky { display: flex; }
+  /* Respiro na altura da barra fixa, para ela não cobrir o fim das seções */
+  .us-page { --barra: calc(70px + env(safe-area-inset-bottom)); }
+  .us-section { padding-bottom: calc(56px + var(--barra)); }
+  .us-early { padding: 0 0 calc(40px + var(--barra)); }
+  .us-section--antes-preco { padding-bottom: 28px; }
+  .us-early__box { flex-direction: column; text-align: center; padding: 24px 20px; gap: 18px; }
+  .us-early .us-btn { width: 100%; }
+  /* WhatsApp: só o ícone, e sobe quando a barra fixa aparece */
+  .us-page .us-wa { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 56px; padding: 0; justify-content: center; }
+  .us-wa__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .us-sticky.is-visible ~ .us-wa { transform: translateY(-70px); }
 }
 
 .elementor-widget-html:has(.us-page),.elementor-widget-html:has(.us-page) .elementor-widget-container{margin:0;padding:0}
@@ -432,11 +483,16 @@
         <p class="us-hero__sub">Domine Técnica Epi’s, Mapeamento, Henna e Epilação e faça um design perfeito <strong>em até 1 hora</strong>: atenda mais clientes por dia e aumente seu faturamento.</p>
 
         <div class="us-video">
-          <iframe id="panda-c6d26d72-45b8-4955-89de-f1d5d955d4c6" src="https://player-vz-6c237b89-9e9.tv.pandavideo.com.br/embed/?v=c6d26d72-45b8-4955-89de-f1d5d955d4c6" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen fetchpriority="high" title="Vídeo de apresentação do curso"></iframe>
+          <button class="us-cover" type="button" data-panda="https://player-vz-6c237b89-9e9.tv.pandavideo.com.br/embed/?v=c6d26d72-45b8-4955-89de-f1d5d955d4c6">
+            <img src="../img/capa-video-universo.webp" width="1280" height="720" fetchpriority="high" alt="Designer de sobrancelhas sorrindo em estúdio de beleza — assista como funciona a formação completa">
+            <span class="us-cover__hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Assistir com som</span>
+          </button>
         </div>
 
         <a class="us-btn" href="#nail0102">Quero ser Designer de Sobrancelhas
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="us-hero__price">De <s>R$ 297,00</s> por <strong>R$ 78,90</strong> ou 12x&nbsp;de&nbsp;R$&nbsp;8,16
+          <small>Acesso imediato · Garantia de 7 dias</small></p>
         <div class="us-hero__trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra 100% segura</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias</span>
@@ -447,7 +503,7 @@
   </header>
 
   <!-- ===================== O QUE VOCÊ RECEBE ===================== -->
-  <section class="us-section">
+  <section class="us-section us-section--antes-preco">
     <div class="us-wrap">
       <div class="us-center us-reveal">
         <span class="us-eyebrow">Tudo em um só curso</span>
@@ -469,6 +525,19 @@
           <h3>10 certificados inclusos</h3>
           <p>Certificados profissionais para valorizar seu trabalho e passar mais credibilidade.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PREÇO (âncora antecipada) ===================== -->
+  <section class="us-early">
+    <div class="us-wrap">
+      <div class="us-early__box us-reveal">
+        <div>
+          <h2>Formação completa por <em>R$ 78,90</em></h2>
+          <p>+70 aulas, 10 certificados e todos os bônus — ou 12x de R$ 8,16.</p>
+        </div>
+        <a class="us-btn" href="#nail0102">Quero minha vaga</a>
       </div>
     </div>
   </section>
@@ -757,6 +826,12 @@
     <a class="us-btn" href="#nail0102" tabindex="-1">Quero minha vaga</a>
   </div>
 
+  <!-- WhatsApp: visível na página inteira -->
+  <a class="us-wa" href="https://wa.me/5581981250063?text=Olá!+Como+faço+para+me+tornar+Designer+de+sobrancelhas.+" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="us-wa__txt">Fale no WhatsApp</span>
+  </a>
+
 </div>
 <script>
 /* Universo das Sobrancelhas — interações leves (sem bibliotecas) */
@@ -817,15 +892,19 @@
     if (next) next.addEventListener('click', function () { step(1); });
   });
 
-  // 5) Barra fixa no celular: aparece depois do topo e some quando a oferta está na tela
+  // 5) Barra fixa no celular: some no topo, na oferta e sempre que outro botão de compra está na tela
   var sticky = page.querySelector('.us-sticky');
   var hero = page.querySelector('.us-hero');
   var offer = document.getElementById('nail0102');
   if (sticky && hero && offer && 'IntersectionObserver' in window) {
-    var heroVisible = true, offerVisible = false;
-    var update = function () { sticky.classList.toggle('is-visible', !heroVisible && !offerVisible); };
-    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(hero);
-    new IntersectionObserver(function (e) { offerVisible = e[0].isIntersecting; update(); }).observe(offer);
+    var onScreen = new Set([hero]);
+    var barIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { onScreen[e.isIntersecting ? 'add' : 'delete'](e.target); });
+      sticky.classList.toggle('is-visible', onScreen.size === 0);
+    });
+    barIo.observe(hero);
+    barIo.observe(offer);
+    page.querySelectorAll('.us-btn').forEach(function (b) { if (!sticky.contains(b)) barIo.observe(b); });
   }
 
   // 6) Rolagem suave para a oferta
@@ -837,6 +916,33 @@
       if (history.replaceState) history.replaceState(null, '', '#nail0102');
     });
   });
+
+  // 7) Vídeo do topo: a capa fica até o player (Panda) avisar que está pronto; o clique já libera o som
+  var cover = page.querySelector('.us-cover');
+  if (cover) cover.addEventListener('click', function () {
+    var src = cover.getAttribute('data-panda');
+    var origin = new URL(src).origin;
+    var f = document.createElement('iframe');
+    f.allow = 'accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture';
+    f.allowFullscreen = true;
+    f.title = 'Vídeo de apresentação do curso';
+    f.src = src;
+    var done = false;
+    var start = function () {
+      if (done) return;
+      done = true;
+      f.contentWindow.postMessage({ type: 'volume', parameter: 1 }, origin);
+      f.contentWindow.postMessage({ type: 'play' }, origin);
+      cover.remove();
+      f.focus();
+    };
+    window.addEventListener('message', function (e) {
+      if (e.source === f.contentWindow && e.data && e.data.message === 'panda_ready') start();
+    });
+    f.addEventListener('load', function () { setTimeout(start, 4000); }); // reserva, se o aviso não vier
+    cover.classList.add('is-loading');
+    cover.parentNode.insertBefore(f, cover);
+  }, { once: true });
 })();
 
 </script>				
