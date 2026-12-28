@@ -139,7 +139,8 @@
 
   /* Faixa de números */
   .numeros{background:var(--grafite);color:var(--branco);display:grid;grid-template-columns:repeat(4,1fr)}
-  .numero{padding:40px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+  .numeros-titulo{grid-column:1/-1;padding:32px 24px 18px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amarelo)}
+  .numero{padding:28px 24px 40px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
   .numero:last-child{border-right:0}
   .numero b{display:block;font-size:clamp(30px,3.2vw,42px);font-weight:800;letter-spacing:-.02em}
   .numero b em{font-style:normal;color:var(--amarelo)}
@@ -238,14 +239,18 @@
     .so-mobile{display:inline-flex}
     .header{padding:0 16px}
     .slide-grade{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:28px;padding:calc(var(--header) + 12px) 20px 96px;text-align:center}
-    .slide-foto{order:-1;height:38vh;min-height:220px;border-radius:18px}
+    /* no celular o banner cresce com o conteúdo, para nunca cortar os botões */
+    .hero{height:auto;min-height:100vh;min-height:100svh;display:grid}
+    #slides{display:grid}
+    .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;overflow:hidden}
+    .slide-foto{order:-1;height:38vh;height:38svh;min-height:220px;border-radius:18px}
     .slide-texto p{margin-left:auto;margin-right:auto}
     .etiqueta,.avaliacao,.slide-acoes{justify-content:center}
     .slide-acoes{margin-top:24px}
     .destaque-prod{grid-template-columns:1fr;gap:44px}
     .numeros{grid-template-columns:repeat(2,1fr)}
-    .numero:nth-child(2){border-right:0}
-    .numero:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}
+    .numero:nth-of-type(2){border-right:0}
+    .numero:nth-of-type(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}
     .tecnicas{grid-template-columns:repeat(2,1fr)}
     .garantias-grid{grid-template-columns:repeat(2,1fr);gap:16px}
     .seta{display:none}
