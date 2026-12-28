@@ -18,6 +18,8 @@ const PRODUTOS = [
     saibaMais: 'universo-das-sobrancelhas/', // botão "Saiba mais" do carrossel: página no próprio site
     checkout: 'https://pay.kiwify.com.br/5TXNgUZ?afid=eFCwF96p',
     precoDe: 'R$ 297,00', preco: 'R$ 78,90', parcelas: 'ou 12x de R$ 8,16',
+    // Só preencha com avaliações reais deste produto; sem este campo, o slide não mostra a nota.
+    avaliacao: { nota: '4,97', total: '3.312' },
     itens: [
       '+70 aulas do básico ao avançado',
       'Técnica Epi’s, Mapeamento, Henna e Epilação',
@@ -51,7 +53,7 @@ const PRODUTOS = [
     miniatura: 'img/paleta-perfeita.webp',
     pagina: 'https://jacbarcelosinteriores.com.br/paleta-perfeita/',
     checkout: 'https://pay.kiwify.com.br/tOJSdUs',
-    precoDe: 'R$ 297,00', preco: 'R$ 47,00', parcelas: '',
+    precoDe: 'R$ 297,00', preco: 'R$ 67,00', parcelas: '',
     itens: [
       'Como as cores agem no ambiente',
       'Passo a passo para montar a sua paleta',
@@ -62,7 +64,7 @@ const PRODUTOS = [
     slides: [
       { foto: 'img/paleta-perfeita.webp', quadrada: true, tag: 'Curso online · Paleta Perfeita',
         titulo: 'Pare de errar nas cores e tenha uma casa <span class="serif amarelo">harmoniosa</span>',
-        texto: 'O passo a passo para escolher as cores ideais para cada ambiente da sua casa, por apenas R$ 47.' }
+        texto: 'O passo a passo para escolher as cores ideais para cada ambiente da sua casa, por apenas R$ 67.' }
     ],
     ativo: true
   },
@@ -156,7 +158,7 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
         <div class="etiqueta">${s.p.nome}</div>
         ${i === 0 ? `<h1>${s.titulo}</h1>` : `<h2>${s.titulo}</h2>`}
         <p>${s.texto}</p>
-        <div class="avaliacao"><span class="estrelas">★★★★★</span><b>4,97</b> · 3.312 avaliações</div>
+        ${s.p.avaliacao ? `<div class="avaliacao"><span class="estrelas">★★★★★</span><b>${s.p.avaliacao.nota}</b> · ${s.p.avaliacao.total} avaliações</div>` : ''}
         <div class="slide-acoes">
           <a class="btn btn-amarelo" href="${s.p.checkout}" target="_blank" rel="noopener">Comprar agora</a>
           <a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>
