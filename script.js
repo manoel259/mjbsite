@@ -27,6 +27,7 @@ const PRODUTOS = [
     ],
     // Cada item vira um slide no carrossel do início.
     // Use fotos grandes (pelo menos 1200px): o quadro do slide tem até 620px de altura.
+    // "quadrada: true" evita cortar as laterais de uma arte quadrada com texto.
     // "posicao" escolhe que parte da foto aparece (ex.: '80% center' = mais à direita).
     slides: [
       { foto: 'Design-sem-nome.webp', posicao: '80% center', tag: 'Design Avançado',
@@ -47,7 +48,7 @@ const PRODUTOS = [
     nome: 'Paleta Perfeita',
     categoria: 'Casa & Decoração',
     resumo: 'Pare de errar nas cores e tenha uma casa harmoniosa de verdade, sem precisar de um projeto completo.',
-    miniatura: 'img/paleta-perfeita.svg',
+    miniatura: 'img/paleta-perfeita.webp',
     pagina: 'https://jacbarcelosinteriores.com.br/paleta-perfeita/',
     checkout: 'https://pay.kiwify.com.br/tOJSdUs',
     precoDe: 'R$ 297,00', preco: 'R$ 47,00', parcelas: '',
@@ -59,7 +60,7 @@ const PRODUTOS = [
       'Os erros mais comuns (e como evitá-los) + bônus'
     ],
     slides: [
-      { foto: 'img/paleta-perfeita.svg', tag: 'Curso online · Paleta Perfeita',
+      { foto: 'img/paleta-perfeita.webp', quadrada: true, tag: 'Curso online · Paleta Perfeita',
         titulo: 'Pare de errar nas cores e tenha uma casa <span class="serif amarelo">harmoniosa</span>',
         texto: 'O passo a passo para escolher as cores ideais para cada ambiente da sua casa, por apenas R$ 47.' }
     ],
@@ -161,7 +162,7 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
           <a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>
         </div>
       </div>
-      <div class="slide-foto">
+      <div class="slide-foto${s.quadrada ? ' quadrada' : ''}">
         <img src="${foto(s.foto)}" alt="${s.tag}" ${s.posicao ? `style="object-position:${s.posicao}"` : ''} ${i === 0 ? '' : 'loading="lazy"'}>
         <div class="foto-tag"><i></i>${s.tag}</div>
       </div>
