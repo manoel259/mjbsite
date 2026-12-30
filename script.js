@@ -69,6 +69,26 @@ const PRODUTOS = [
     ativo: true
   },
 
+  {
+    id: 'creme-anti-estrias',
+    nome: 'Creme Anti-Estrias',
+    categoria: 'Beleza & Estética',
+    resumo: 'Previne novas estrias e reforça a elasticidade da pele. Cheiro bom e textura maravilhosa.',
+    miniatura: 'img/creme-antiestrias-card.webp',
+    externo: true, // produto vendido fora do site: os links abrem a loja em outra aba
+    pagina: 'https://s.shopee.com.br/1D8bnSNrC',
+    checkout: 'https://s.shopee.com.br/1D8bnSNrC',
+    preco: '', // vazio = mostra "Na Shopee" no lugar do preço
+    slides: [
+      // "video" toca sem som quando o slide aparece; "foto" é a capa; "tempo" é a duração do slide
+      { foto: 'img/creme-antiestrias.webp', video: 'img/creme-antiestrias.mp4', tempo: 8000, tag: 'Creme Anti-Estrias',
+        titulo: 'Diga adeus às <span class="serif amarelo">estrias</span>',
+        texto: 'Previne novas estrias e reforça a elasticidade da pele. Cheiro bom e textura maravilhosa.' }
+    ],
+    botao: 'Comprar na Shopee',
+    ativo: true
+  },
+
   /* ---- MODELO para os próximos produtos (ativo:false = "Em breve").
          Preencha e mude para ativo:true quando estiver no ar. ---- */
   { id:'produto-2', nome:'Seu próximo curso', categoria:'Beleza & Estética',
@@ -106,15 +126,16 @@ const categorias = [...new Set(PRODUTOS.map(p => p.categoria))];
 const principal = PRODUTOS.find(p => p.destaque && p.ativo) || ativos[0];
 // Endereço completo ou arquivo do próprio site (pasta img/) é usado como está;
 // só o nome do arquivo busca na pasta de uploads (IMG).
+const aba = p => p.externo ? ' target="_blank" rel="noopener"' : '';
 const foto = f => /^(https?:|img\/)/.test(f) ? f : IMG + f;
 
 /* ---------- Mega menu (desktop) ---------- */
 $('#megaGrid').innerHTML = categorias.map(cat => `
   <div><h4>${cat}</h4>
     ${PRODUTOS.filter(p => p.categoria === cat).map(p => `
-      <a class="mega-prod ${p.ativo ? '' : 'em-breve'}" href="${p.pagina || '#'}">
+      <a class="mega-prod ${p.ativo ? '' : 'em-breve'}" href="${p.pagina || '#'}"${aba(p)}>
         ${p.miniatura ? `<img src="${p.miniatura}" alt="">` : `<div class="ph"></div>`}
-        <div><strong>${p.nome}</strong><span>${p.ativo ? (p.preco || 'Saiba mais') : 'Em breve'}</span></div>
+        <div><strong>${p.nome}</strong><span>${p.ativo ? (p.preco || (p.externo ? 'Ver na Shopee' : 'Saiba mais')) : 'Em breve'}</span></div>
       </a>`).join('')}
   </div>`).join('');
 
@@ -124,7 +145,7 @@ $('#gavetaConteudo').innerHTML = categorias.map((cat, i) => `
     <button>${cat}</button>
     <div class="acordeao-corpo"><div>
       ${PRODUTOS.filter(p => p.categoria === cat).map(p =>
-        `<a href="${p.pagina || '#'}" class="${p.ativo ? '' : 'em-breve'}">
+        `<a href="${p.pagina || '#'}" class="${p.ativo ? '' : 'em-breve'}"${aba(p)}>
           ${p.miniatura ? `<img src="${p.miniatura}" alt="">` : ''}${p.nome}${p.ativo ? '' : ' · em breve'}</a>`).join('')}
     </div></div>
   </div>`).join('');
@@ -163,7 +184,6 @@ for (let i = listaSlides.length - 1; i > 0; i--){
   [listaSlides[i], listaSlides[j]] = [listaSlides[j], listaSlides[i]];
 }
 const slidesEl = $('#slides'), pontosEl = $('#pontos'), hero = $('#hero');
-hero.style.setProperty('--tempo', TEMPO_SLIDE + 'ms');
 slidesEl.innerHTML = listaSlides.map((s, i) => `
   <article class="slide ${i === 0 ? 'ativo' : ''}" aria-label="${i+1} de ${listaSlides.length}">
     <div class="slide-fundo" style="background-image:url('${foto(s.foto)}')"></div>
@@ -175,11 +195,11 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
         ${s.p.avaliacao ? `<div class="avaliacao"><span class="estrelas">★★★★★</span><b>${s.p.avaliacao.nota}</b> · ${s.p.avaliacao.total} avaliações</div>` : ''}
         <div class="slide-acoes">
           <a class="btn btn-amarelo" href="${s.p.checkout}" target="_blank" rel="noopener">${s.p.botao || 'Comprar agora'}</a>
-          ${s.p.pagina ? `<a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>` : ''}
+          ${s.p.pagina && !s.p.externo ? `<a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>` : ''}
         </div>
       </div>
-      <div class="slide-foto${s.quadrada ? ' quadrada' : ''}">
-        <img src="${foto(s.foto)}" alt="${s.tag}" ${s.posicao ? `style="object-position:${s.posicao}"` : ''} ${i === 0 ? '' : 'loading="lazy"'}>
+      <div class="slide-foto${s.quadrada ? ' quadrada' : ''}${s.video ? ' com-video' : ''}"${s.video ? ` style="background-image:url('${foto(s.foto)}')"` : ''}>
+        ${s.video ? `<video src="${foto(s.video)}" poster="${foto(s.foto)}" aria-label="${s.tag}" muted loop playsinline preload="none"></video>` : `<img src="${foto(s.foto)}" alt="${s.tag}" ${s.posicao ? `style="object-position:${s.posicao}"` : ''} ${i === 0 ? '' : 'loading="lazy"'}>`}
         <div class="foto-tag"><i></i>${s.tag}</div>
       </div>
     </div>
@@ -192,13 +212,26 @@ function irPara(n){
   slides[atual].classList.remove('ativo'); pontos[atual].classList.remove('ativo');
   atual = (n + slides.length) % slides.length;
   slides[atual].classList.add('ativo'); void pontos[atual].offsetWidth; pontos[atual].classList.add('ativo');
-  reiniciar();
+  reiniciar(); tocarVideo();
 }
-function reiniciar(){ clearInterval(timer); if (slides.length > 1) timer = setInterval(() => irPara(atual + 1), TEMPO_SLIDE); }
+function reiniciar(){
+  clearTimeout(timer);
+  const tempo = listaSlides[atual].tempo || TEMPO_SLIDE;
+  hero.style.setProperty('--tempo', tempo + 'ms');
+  if (slides.length > 1) timer = setTimeout(() => irPara(atual + 1), tempo);
+}
+// o vídeo só é baixado e tocado quando o slide dele aparece; clicar nele pausa ou continua
+function tocarVideo(){
+  slides.forEach((s, i) => {
+    const v = s.querySelector('video'); if (!v) return;
+    v.muted = true;
+    if (i === atual){ v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+  });
+}
 pontos.forEach((p, i) => p.addEventListener('click', () => irPara(i)));
 $('#anterior').addEventListener('click', () => irPara(atual - 1));
 $('#proximo').addEventListener('click', () => irPara(atual + 1));
-hero.addEventListener('mouseenter', () => { clearInterval(timer); hero.classList.add('pausado'); });
+hero.addEventListener('mouseenter', () => { clearTimeout(timer); hero.classList.add('pausado'); });
 hero.addEventListener('mouseleave', () => { hero.classList.remove('pausado'); reiniciar(); });
 let x0 = null;
 hero.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
@@ -207,7 +240,8 @@ hero.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) irPara(atual + (dx < 0 ? 1 : -1)); x0 = null;
 });
 if (slides.length < 2){ pontosEl.style.display = 'none'; $('#anterior').style.display = $('#proximo').style.display = 'none'; }
-reiniciar();
+reiniciar(); tocarVideo();
+slidesEl.querySelectorAll('video').forEach(v => v.addEventListener('click', () => v.paused ? v.play() : v.pause()));
 
 /* ---------- Galeria de técnicas ---------- */
 $('#galeriaTecnicas').innerHTML = TECNICAS.map(([f, nome, cat]) => `
@@ -233,11 +267,11 @@ $('#filtros').innerHTML = ['Todos', ...categorias].map((c, i) =>
 function montarGrade(cat){
   const lista = cat === 'Todos' ? PRODUTOS : PRODUTOS.filter(p => p.categoria === cat);
   $('#grade').innerHTML = lista.map(p => p.ativo ? `
-    <a class="card" href="${p.pagina}">
+    <a class="card" href="${p.pagina}"${aba(p)}>
       <div class="card-img"><img src="${p.miniatura}" alt="${p.nome}" loading="lazy"></div>
       <div class="card-corpo">
         <span class="card-cat">${p.categoria}</span><h3>${p.nome}</h3><p>${p.resumo}</p>
-        <div class="card-rodape"><b>${p.preco}</b><span>Ver curso →</span></div>
+        <div class="card-rodape"><b>${p.preco || 'Na Shopee'}</b><span>${p.externo ? 'Comprar' : 'Ver curso'} →</span></div>
       </div>
     </a>` : `
     <div class="card breve">
@@ -259,7 +293,7 @@ $('#depoimentos').innerHTML = [...DEPOIMENTOS, ...DEPOIMENTOS]
   .map(src => `<img src="${src}" alt="Depoimento de aluna" loading="lazy">`).join('');
 
 /* ---------- Rodapé ---------- */
-$('#rodapeProdutos').insertAdjacentHTML('beforeend', ativos.map(p => `<a href="${p.pagina}">${p.nome}</a>`).join(''));
+$('#rodapeProdutos').insertAdjacentHTML('beforeend', ativos.map(p => `<a href="${p.pagina}"${aba(p)}>${p.nome}</a>`).join(''));
 $('#ano').textContent = new Date().getFullYear();
 
 /* ---------- Animação ao rolar ---------- */

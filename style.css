@@ -101,6 +101,10 @@
   .slide.ativo .slide-foto{opacity:1;transform:none}
   .slide-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
   .slide.ativo .slide-foto img{transform:scale(1)}
+  /* vídeo vertical: aparece inteiro, com a própria capa desfocada preenchendo os lados */
+  .slide-foto.com-video{background-size:cover;background-position:center}
+  .slide-foto.com-video::after{content:'';position:absolute;inset:0;background:rgba(22,22,22,.25);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+  .slide-foto video{position:relative;z-index:1;display:block;height:100%;aspect-ratio:9/16;margin:0 auto;object-fit:cover}
   .slide-foto::before{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.14);border-radius:24px;z-index:2;pointer-events:none}
   .foto-tag{position:absolute;left:18px;bottom:18px;z-index:3;background:rgba(22,22,22,.72);backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
   .foto-tag i{width:8px;height:8px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 4px rgba(245,193,0,.25)}
@@ -253,6 +257,7 @@
     #slides{display:grid}
     .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;overflow:hidden}
     .slide-foto{order:-1;height:38vh;height:38svh;min-height:220px;border-radius:18px}
+    .slide-foto video{width:62%;aspect-ratio:auto;object-position:center 45%}
     .slide-texto p{margin-left:auto;margin-right:auto}
     .etiqueta,.avaliacao,.slide-acoes{justify-content:center}
     .slide-acoes{margin-top:24px}
