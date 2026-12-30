@@ -194,6 +194,15 @@
   .card.breve .card-img{display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--claro) 0 12px,#efede9 12px 24px)}
   .card.breve .card-img img{width:64px;height:64px;opacity:.35}
 
+  /* Loja na Shopee */
+  .loja{margin-top:44px;padding:36px 40px;border-radius:20px;background:var(--grafite);color:var(--branco);display:flex;align-items:center;gap:28px}
+  .loja>svg{flex:none;width:72px;height:72px;padding:18px;border-radius:16px;background:var(--grafite-2);border:1px solid rgba(255,255,255,.08);stroke:var(--amarelo);fill:none;stroke-width:1.7;stroke-linejoin:round}
+  .loja-texto{flex:1;min-width:0}
+  .loja-tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--amarelo);margin-bottom:6px}
+  .loja h3{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .loja h3 .serif{color:var(--amarelo)}
+  .loja p{margin-top:8px;font-size:15px;color:#a9a9b0}
+
   /* Garantias */
   .garantias{background:var(--grafite);color:var(--branco)}
   .garantias-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
@@ -254,6 +263,7 @@
     .tecnicas{grid-template-columns:repeat(2,1fr)}
     .garantias-grid{grid-template-columns:repeat(2,1fr);gap:16px}
     .seta{display:none}
+    .loja{flex-direction:column;text-align:center;gap:20px;padding:32px 24px}
     .secao{padding:80px 20px}
   }
   @media (max-width:540px){

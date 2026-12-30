@@ -75,6 +75,14 @@ const PRODUTOS = [
     resumo:'Uma frase curta sobre a transformação que ele entrega.', ativo:false }
 ];
 
+/* Banner da loja no carrossel do início (a ordem dos slides é sorteada a cada visita) */
+const BANNER_LOJA = {
+  foto: 'img/banner-loja.webp', quadrada: true, tag: 'Loja na Shopee',
+  titulo: 'Conheça também a nossa <span class="serif amarelo">loja</span>',
+  texto: 'Veja os produtos disponíveis e compre direto pela Shopee.',
+  p: { nome: 'Loja na Shopee', checkout: 'https://shopee.com.br/manoel259', botao: 'Visitar a loja' }
+};
+
 /* Galeria "Técnicas que você vai dominar" (fotos da sua página de vendas) */
 const TECNICAS = [
   ['3-1.webp','Design Avançado','Sobrancelhas'],
@@ -148,6 +156,12 @@ window.addEventListener('scroll', atualizarHeader, {passive:true});
 /* ---------- Carrossel: slides de todos os produtos ativos ---------- */
 const listaSlides = ativos.flatMap(p => (p.slides && p.slides.length ? p.slides :
   [{ foto: p.miniatura, tag: p.nome, titulo: p.nome, texto: p.resumo }]).map(s => ({...s, p})));
+listaSlides.push(BANNER_LOJA);
+// ordem aleatória a cada visita (embaralhamento de Fisher-Yates)
+for (let i = listaSlides.length - 1; i > 0; i--){
+  const j = Math.floor(Math.random() * (i + 1));
+  [listaSlides[i], listaSlides[j]] = [listaSlides[j], listaSlides[i]];
+}
 const slidesEl = $('#slides'), pontosEl = $('#pontos'), hero = $('#hero');
 hero.style.setProperty('--tempo', TEMPO_SLIDE + 'ms');
 slidesEl.innerHTML = listaSlides.map((s, i) => `
@@ -160,8 +174,8 @@ slidesEl.innerHTML = listaSlides.map((s, i) => `
         <p>${s.texto}</p>
         ${s.p.avaliacao ? `<div class="avaliacao"><span class="estrelas">★★★★★</span><b>${s.p.avaliacao.nota}</b> · ${s.p.avaliacao.total} avaliações</div>` : ''}
         <div class="slide-acoes">
-          <a class="btn btn-amarelo" href="${s.p.checkout}" target="_blank" rel="noopener">Comprar agora</a>
-          <a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>
+          <a class="btn btn-amarelo" href="${s.p.checkout}" target="_blank" rel="noopener">${s.p.botao || 'Comprar agora'}</a>
+          ${s.p.pagina ? `<a class="btn btn-vidro" href="${s.p.saibaMais || s.p.pagina}">Saiba mais</a>` : ''}
         </div>
       </div>
       <div class="slide-foto${s.quadrada ? ' quadrada' : ''}">
